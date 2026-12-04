@@ -2138,7 +2138,7 @@ function jump(){
  if(!mm.air)jumpNow();else mm.buf=.14}
 cv.addEventListener('pointerdown',function(e){e.preventDefault();var rc=cv.getBoundingClientRect(),lx=(e.clientX-rc.left)/rc.width*W,ly=(e.clientY-rc.top)/rc.height*H;if(g.paused){if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok')}else setPause(false);return}
 if(g.mode==='title'&&ADV&&xBtnHit(lx,ly)){xStart();return}if(g.mode==='map'){mapTap(lx,ly);return}if(g.mode==='play'&&lx>W-58&&lx<=W-34&&ly>H-40){setPause(true);return}
-if(g.mode==='intro'&&lx>W-104&&ly<38){endIntro();return}if(g.mode==='film'){if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok')}else if(lx>W-104&&ly<38)endFilm();return}if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok');return}if(g.mode==='over'&&zSplit()){if(lx<=215||lx>=445||ly<244||(ly>276&&ly<288)||ly>318)return;if(ly>=288){jump();return}}if(g.mode==='over'&&g.tOver>(g.won?wonT():1.6)&&lx>215&&lx<445&&ly>(zSplit()?244:280)&&ly<(zSplit()?276:306)&&((g.won&&!g.bonus)||g.bonus)){if(g.bonus>=3&&g.won){openMap();return}if(g.bonus===1&&g.won)startFilm();else if(g.bonus===2&&g.won)start(3);else start(g.bonus?0:1);return}if(g.mode==='play'&&ly>H*.66){mm.duckPtr=true;mm.duckT=.45;return}mm.hold=true;jump()});
+if(g.mode==='intro'&&lx>W-104&&ly<38){endIntro();return}if(g.mode==='film'){if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok')}else if(lx>W-104&&ly<38)endFilm();return}if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok');return}if(g.mode==='over'&&zSplit()){if(lx<=215||lx>=445||ly<244||(ly>276&&ly<288)||ly>318)return;if(ly>=288){jump();return}}if(g.mode==='over'&&g.tOver>(g.won?wonT():1.6)&&lx>215&&lx<445&&ly>(zSplit()?244:280)&&ly<(zSplit()?276:306)&&((g.won&&!g.bonus)||g.bonus)){if(mapOk()){openMap();return}if(g.bonus===1&&g.won)startFilm();else if(g.bonus===2&&g.won)start(3);else start(g.bonus?0:1);return}if(g.mode==='play'&&ly>H*.66){mm.duckPtr=true;mm.duckT=.45;return}mm.hold=true;jump()});
 function duckOff(){mm.duckPtr=false;mm.hold=false}
 cv.addEventListener('pointerup',duckOff);cv.addEventListener('pointercancel',duckOff);cv.addEventListener('pointerleave',duckOff);
 window.addEventListener('keydown',function(e){
@@ -2146,7 +2146,7 @@ window.addEventListener('keydown',function(e){
  if((e.code==='KeyP'||e.code==='Escape')&&g.mode==='play'){e.preventDefault();setPause(true);return}
  if(e.code==='Escape'&&g.mode==='intro'){endIntro();return}
  if(e.code==='Escape'&&g.mode==='film'){e.preventDefault();endFilm();return}
- if(g.mode==='over'&&e.code==='KeyB'&&g.won&&g.bonus>=3&&g.tOver>wonT()){e.preventDefault();openMap();return}
+ if(g.mode==='over'&&e.code==='KeyB'&&mapOk()&&g.tOver>wonT()){e.preventDefault();openMap();return}
  if(g.mode==='map'){mapKey(e);return}
  if(g.mode==='over'&&e.code==='KeyB'&&g.won&&g.bonus<3&&g.tOver>wonT()){if(g.bonus===2)start(3);else if(g.bonus)startFilm();else start(1);return}
  if(g.mode==='title'&&ADV&&e.code==='KeyX'){e.preventDefault();xStart();return}
@@ -2392,7 +2392,7 @@ function zeugnis(ts){
  rl.forEach(function(l,i){x.fillText(l,cx,cy+ry0+i*rh)});
  if(g.tOver>(g.won?wonT():.9)){
   if(((g.won&&!g.bonus)||g.bonus)&&g.tOver>(g.won?wonT():1.6)){x.fillStyle='rgba(160,72,26,.12)';x.beginPath();x.roundRect(cx-104,cy+(sp?236:234),208,sp?28:22,sp?14:11);x.fill();x.font='bold 12px system-ui,sans-serif';x.fillStyle='#a0481a';
-   x.fillText((g.bonus>=3&&g.won)?(TOUCH?'Hier tippen: Karte':'B: Karte'):g.bonus===1&&g.won?(TOUCH?'Hier tippen: Seilbahn ins Moor':'B: Seilbahn ins Moor'):g.bonus===2&&g.won?(TOUCH?'Hier tippen: Altstadt & Friedhof':'B: Altstadt & Friedhof'):g.bonus?(TOUCH?'Hier tippen: Quest von vorn':'N: Quest von vorn'):(TOUCH?'Hier tippen: Bonus Höhle & Grat':'B: Bonus Höhle & Gebirgsgrat'),cx,cy+(sp?254:249),cw-30)}
+   x.fillText(mapOk()?(TOUCH?'Hier tippen: Karte':'B: Karte'):g.bonus===1&&g.won?(TOUCH?'Hier tippen: Seilbahn ins Moor':'B: Seilbahn ins Moor'):g.bonus===2&&g.won?(TOUCH?'Hier tippen: Altstadt & Friedhof':'B: Altstadt & Friedhof'):g.bonus?(TOUCH?'Hier tippen: Quest von vorn':'N: Quest von vorn'):(TOUCH?'Hier tippen: Bonus Höhle & Grat':'B: Bonus Höhle & Gebirgsgrat'),cx,cy+(sp?254:249),cw-30)}
   if(sp){x.fillStyle='rgba(74,140,63,.16)';x.beginPath();x.roundRect(cx-104,cy+278,208,28,14);x.fill();x.font='bold 12px system-ui,sans-serif';x.fillStyle='#3d7433';x.fillText(g.bonus===6?'Hier tippen: nochmal':g.bonus?'Hier tippen: Bonus nochmal':'Hier tippen: nochmal',cx,cy+296,cw-30)}
   else if(Math.floor(ts/600)%2){x.font='bold 12px system-ui,sans-serif';x.fillStyle='#4a8c3f';x.fillText(g.bonus===1&&g.won&&!TOUCH?'Leertaste: nochmal · N: Quest von vorn':g.bonus===6?'Leertaste oder Tippen: nochmal':g.bonus?'Leertaste oder Tippen: Bonus nochmal':'Leertaste oder Tippen: nochmal',cx,cy+ch-12,cw-30)}}
  protokoll(a,cx,cw,cy,ch);
@@ -3900,7 +3900,8 @@ SFX.plopp=function(t){tone(t,620,300,.09,'sine',.18)};
 SFX.muffel=function(t){tone(t,150,110,.22,'sawtooth',.08);tone(t+.25,140,95,.28,'sawtooth',.07)};
 function adventZeit(d){var m=d.getMonth(),t=d.getDate();return m===11||(m===0&&t<=6)}
 var ADV=adventZeit(new Date())||/[?&]advent(=|&|$)/.test(location.search);
-function xStart(){introStart();start(6);cur='Advent';g.pend=null;g.tr=.5}
+function xStart(){introStart();start(6);cur='Advent';g.pend=null;g.tr=.5;g.xt=1}
+function mapOk(){return g.bonus>=3&&g.won&&!(g.bonus===6&&g.xt)}
 function xBtn(){var port=TOUCH&&window.innerHeight>window.innerWidth;return{x:W/2-118,y:264+(port?18:0),w:236,h:30}}
 function xBtnHit(lx,ly){var b=xBtn();return lx>b.x-6&&lx<b.x+b.w+6&&ly>b.y-6&&ly<b.y+b.h+6}
 function xBtnDraw(ts){var b=xBtn(),p=.5+.5*Math.sin(ts/400);
@@ -4130,7 +4131,7 @@ function xObsFix(a){if(a.length<8)return;xSet(a[0],'schneemann');a[0].lab='Sprin
  for(var i=1;i<a.length;i++)if(a[i].t==='lichterkette'){a[i].lab='Ducken!';break}}
 /* ----- Karte: Gebiet wählen (nach dem Friedhof und nach Gebiet A) ----- */
 var MAPP=[{bn:0,x:76,y:262,t:'Wanderquest',s:'6 Etappen',up:1},{bn:1,x:182,y:152,t:'Höhle und Grat',s:'2 Szenen',up:1},{bn:2,x:300,y:240,t:'Moor und Küste',s:'2 Szenen',up:0},{bn:3,x:416,y:150,t:'Altstadt und Friedhof',s:'2 Szenen',up:1},{bn:4,x:548,y:96,t:'Gebiet A',s:'Hammerwerke, 4 Szenen',up:0,nw:1},{bn:5,x:556,y:246,t:'Gebiet B',s:'Talsperre, 4 Szenen',up:0,nw:1},{bn:6,x:165,y:44,t:'Weihnachtsabend',s:'Dorf im Schnee',up:0,nw:1}];
-function openMap(){g.mode='map';g.msel=4;g.tMap=0;mm.hold=false;mm.duckKey=false;mm.duckPtr=false;msgT=0}
+function openMap(){g.xt=0;g.mode='map';g.msel=4;g.tMap=0;mm.hold=false;mm.duckKey=false;mm.duckPtr=false;msgT=0}
 function mapPick(i){var p=MAPP[i];if(!p)return;if(p.lock){say('Gebiet B kommt bald. Der Wegweiser sucht noch die Schilder.',4);return}start(p.bn)}
 function mapTap(lx,ly){
  if(lx>W-34&&ly>H-40){muted=!muted;if(!muted)sfx('ok');return}

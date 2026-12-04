@@ -155,7 +155,8 @@ test('Spiel: Gebiet A Hammerwerke und Bahntrassen (vier Szenen, Hindernisse mit 
   }
   assert.match(js, /ABONK=\['waffel','droeppel','lampe','goldhammer'\]/, 'je Szene ein Bonus-Fund');
   assert.match(js, /if\(bn>=4\)\{STAGE=ASTAGE;NST=4;TOTAL=STAGE\*NST\}/, 'vier Szenen zu je 4.800 Pixel');
-  assert.match(js, /g\.won&&g\.bonus>=3&&g\.tOver>wonT\(\)\)\{e\.preventDefault\(\);openMap\(\)/, 'nach dem Friedhof und nach Gebiet A öffnet B die Karte');
+  assert.match(js, /mapOk\(\)&&g\.tOver>wonT\(\)\)\{e\.preventDefault\(\);openMap\(\)/, 'nach dem Friedhof und nach Gebiet A öffnet B die Karte');
+  assert.match(js, /function mapOk\(\)\{return g\.bonus>=3&&g\.won&&/, 'Karte nach Sieg ab Bonus 3');
   assert.match(js, /if\(g\.mode==='map'\)\{mapTap\(lx,ly\);return\}/, 'Tippen auf der Karte');
   assert.ok(js.includes("t:'Gebiet B',s:'Talsperre, 4 Szenen'"), 'Gebiet B ist auf der Karte wählbar');
   const block = js.slice(js.indexOf('var ASTAGE='), js.indexOf('function aLm('));
@@ -216,6 +217,7 @@ test('Spiel: Weihnachtsabend im Dorf (g.bonus 6, Hindernisse mit Texten und Maß
   assert.ok(!/Grinch|Rudolph/i.test(js), 'keine fremden Figuren');
   assert.match(js, /SAN=cur==='Advent';/, 'Mo als Weihnachtsmann nur in der Weihnachtsszene');
   assert.ok(js.includes('if(SAN)santaCap(ts);else hat(ts);'), 'Zipfelmütze statt Hut');
+  assert.ok(js.includes('function mapOk(){return g.bonus>=3&&g.won&&!(g.bonus===6&&g.xt)}'), 'Sieg im Advent über den Titel schaltet die Karte nicht frei');
   for (const f of ['function santaSack', 'function santaBeard', 'function santaCap', 'function drawAdvent', 'function adventFront', 'function xHouse', 'function xFir', 'function xSleigh', 'function xGoal', 'function muffelDraw', 'function xSnow']) assert.ok(js.includes(f), f);
   const block = js.slice(js.indexOf('var XSTAGE='), js.indexOf('function adventZeit('));
   assert.ok(block.length > 3000);
