@@ -155,7 +155,8 @@ test('Spiel: Gebiet A Hammerwerke und Bahntrassen (vier Szenen, Hindernisse mit 
   }
   assert.match(js, /ABONK=\['waffel','droeppel','lampe','goldhammer'\]/, 'je Szene ein Bonus-Fund');
   assert.match(js, /if\(bn>=4\)\{STAGE=ASTAGE;NST=4;TOTAL=STAGE\*NST\}/, 'vier Szenen zu je 4.800 Pixel');
-  assert.match(js, /g\.won&&g\.bonus>=3&&g\.tOver>wonT\(\)\)\{e\.preventDefault\(\);openMap\(\)/, 'nach dem Friedhof und nach Gebiet A öffnet B die Karte');
+  assert.match(js, /mapOk\(\)&&g\.tOver>wonT\(\)\)\{e\.preventDefault\(\);openMap\(\)/, 'nach dem Friedhof und nach Gebiet A öffnet B die Karte');
+  assert.match(js, /function mapOk\(\)\{return g\.bonus>=3&&g\.won&&/, 'Karte nach Sieg ab Bonus 3');
   assert.match(js, /if\(g\.mode==='map'\)\{mapTap\(lx,ly\);return\}/, 'Tippen auf der Karte');
   assert.ok(js.includes("t:'Gebiet B',s:'Talsperre, 4 Szenen'"), 'Gebiet B ist auf der Karte wählbar');
   const block = js.slice(js.indexOf('var ASTAGE='), js.indexOf('function aLm('));
@@ -189,4 +190,36 @@ test('Spiel: Gebiet B Talsperre und Steinbruch (vier Szenen, Tiere mit Texten un
   assert.ok(block.length > 3000);
   assert.doesNotMatch(block, /[–—]/, 'Texte ohne Gedankenstriche');
   assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage/.test(js), 'nichts nachladen, nichts speichern');
+});
+
+test('Spiel: Weihnachtsabend im Dorf (g.bonus 6, Hindernisse mit Texten und Maßen, Geschenke, Muffel, Titelknopf nur im Advent)', () => {
+  const ob = ['schneemann', 'rodel', 'pakete', 'lichterkette', 'schneeball', 'muffel'];
+  for (const t of ob) {
+    assert.ok(js.includes('HIT.' + t + '='), 'HIT ' + t);
+    assert.ok(js.includes('DODGE.' + t + '='), 'DODGE ' + t);
+    assert.ok(js.includes('HW.' + t + '='), 'Breite ' + t);
+    assert.ok(js.includes('HH.' + t + '='), 'Höhe ' + t);
+    assert.match(js, new RegExp('XOB=\{[^}]*' + t + ':1'), 'XOB ' + t);
+    assert.ok(js.includes("t==='" + t + "'"), 'Zeichnung ' + t);
+  }
+  assert.match(js, /HANG\.lichterkette=1/, 'Lichterkette zum Ducken');
+  assert.match(js, /LUFT\.schneeball=1/, 'Schneeball zum Ducken');
+  assert.match(js, /if\(bn===6\)\{STAGE=XSTAGE;NST=1;TOTAL=STAGE\}/, 'eine Szene mit 1000 m');
+  assert.match(js, /if\(o\.t==='muffel'\)\{muffelHit\(o\);return\}/, 'Muffel klaut ein Geschenk statt Würde');
+  assert.match(js, /g\.gesch>0\)\{g\.gesch--;/, 'Muffel klaut nur, wenn ein Geschenk da ist');
+  for (const k of ['geschenk', 'geschenk2', 'geschenk3', 'lebkuchen', 'stern']) {
+    assert.ok(js.includes('FUNDTXT.' + k + '='), 'FUNDTXT ' + k);
+    assert.ok(js.includes('NAMEN.' + k + '='), 'NAMEN ' + k);
+  }
+  assert.match(js, /function adventZeit\(d\)\{var m=d\.getMonth\(\),t=d\.getDate\(\);return m===11\|\|\(m===0&&t<=6\)\}/, 'Titelknopf vom 1.12. bis 6.1.');
+  assert.match(js, /if\(g\.mode==='title'&&ADV&&e\.code==='KeyX'\)/, 'Taste X, W bleibt Springen');
+  assert.ok(js.includes("t:'Weihnachtsabend',s:'Dorf im Schnee'"), 'Pin 7 auf der Karte');
+  assert.ok(!/Grinch|Rudolph/i.test(js), 'keine fremden Figuren');
+  assert.match(js, /SAN=cur==='Advent';/, 'Mo als Weihnachtsmann nur in der Weihnachtsszene');
+  assert.ok(js.includes('if(SAN)santaCap(ts);else hat(ts);'), 'Zipfelmütze statt Hut');
+  assert.ok(js.includes('function mapOk(){return g.bonus>=3&&g.won&&!(g.bonus===6&&g.xt)}'), 'Sieg im Advent über den Titel schaltet die Karte nicht frei');
+  for (const f of ['function santaSack', 'function santaBeard', 'function santaCap', 'function drawAdvent', 'function adventFront', 'function xHouse', 'function xFir', 'function xSleigh', 'function xGoal', 'function muffelDraw', 'function xSnow']) assert.ok(js.includes(f), f);
+  const block = js.slice(js.indexOf('var XSTAGE='), js.indexOf('function adventZeit('));
+  assert.ok(block.length > 3000);
+  assert.doesNotMatch(block, /[–—]/, 'Texte ohne Gedankenstriche');
 });
