@@ -4,6 +4,10 @@
 // Sonnenwende um den 21., 20., 23., 24.), keine Adventssonntage, die wandern jedes Jahr. `datum: true` heißt: Der Gruß passt nur zu
 // seinem Tag, an anderen Tagen zeigt der Zettel einen Hinweis. Regeln: typografischer Apostroph, kein Gedankenstrich, höchstens ein Emoji am Ende.
 // Geprüft in tests/advent.test.mjs.
+// Herkunftszeile: Der Besucher kann sie per Häkchen (vorausgewählt) an den Gruß hängen. Bewusst ohne Adresse,
+// sonst machen Messenger daraus einen Link mit großer Vorschaukarte, die den Gruß überdeckt (Björn, 04.12.2026).
+export const HERKUNFT = 'Gefunden im Adventskalender von mitrilmo';
+
 export const GRUESSE = [
   { tag: 1,
     du: 'Türchen eins ist offen, die Adventszeit hat begonnen. Ich wünsch dir viele gemütliche Abende und ab und zu einen Spaziergang an der frischen Luft. 🕯️',

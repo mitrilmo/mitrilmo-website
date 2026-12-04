@@ -1,7 +1,7 @@
 // Ablauf des Adventskalenders auf der Startseite (Komponente src/components/Adventskalender.astro).
 // Alles bleibt im Arbeitsspeicher der Seite: nichts wird im Browser abgelegt, keine Anfrage nach außen (Test in tests/advent.test.mjs).
 // Wer neu lädt, findet das heutige Türchen wieder geschlossen vor. Der Stand gilt ab dem Laden der Seite (über Mitternacht offen: alter Stand).
-import { GRUESSE } from '../data/advent.js';
+import { GRUESSE, HERKUNFT } from '../data/advent.js';
 import { adventStand, testDatum } from '../lib/advent.js';
 
 const root = document.querySelector('[data-advent]');
@@ -21,6 +21,8 @@ if (root) {
     const grussBereich = root.querySelector('[data-gruss-bereich]');
     const gruss = root.querySelector('[data-gruss]');
     const tagHinweis = root.querySelector('[data-tag-hinweis]');
+    const herkunft = root.querySelector('[data-herkunft]');
+    const herkunftAn = root.querySelector('[data-herkunft-an]');
     const status = root.querySelector('[data-status]');
     const ansage = root.querySelector('[data-ansage]');
     const formKnoepfe = [...root.querySelectorAll('[data-form]')];
@@ -62,6 +64,8 @@ if (root) {
 
     function zeigeText() {
       gruss.textContent = GRUESSE[gewaehlt - 1][form];
+      // Was kopiert oder geteilt wird, steht genau so auf dem Zettel: Gruß und, wenn angehakt, die Herkunftszeile
+      herkunft.textContent = herkunftAn.checked ? HERKUNFT : '';
       formKnoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.form === form)));
       status.textContent = '';
     }
@@ -101,6 +105,13 @@ if (root) {
       waehle(n);
     }));
 
+    // Text zum Weiterschicken: Gruß, darunter mit Leerzeile die Herkunftszeile (ohne Adresse, also keine Link-Vorschau im Messenger)
+    function versandText() {
+      return herkunftAn.checked ? gruss.textContent + '\n\n' + HERKUNFT : gruss.textContent;
+    }
+
+    herkunftAn.addEventListener('change', () => { if (gewaehlt) zeigeText(); });
+
     formKnoepfe.forEach((k) => k.addEventListener('click', () => {
       form = k.dataset.form;
       if (gewaehlt) zeigeText();
@@ -131,7 +142,7 @@ if (root) {
 
     kopieren.addEventListener('click', () => {
       if (!gewaehlt) return;
-      const text = gruss.textContent;
+      const text = versandText();
       const fertig = (ok) => melde(ok ? 'Kopiert! Jetzt im Messenger einfügen.' : 'Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.');
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => fertig(true), () => fertig(kopiereAlt(text)));
       else fertig(kopiereAlt(text));
@@ -142,7 +153,7 @@ if (root) {
       teilen.hidden = false;
       teilen.addEventListener('click', () => {
         if (!gewaehlt) return;
-        navigator.share({ text: gruss.textContent }).catch((e) => {
+        navigator.share({ text: versandText() }).catch((e) => {
           if (e && e.name !== 'AbortError') melde('Teilen ging nicht. Nimm einfach Kopieren.');
         });
       });

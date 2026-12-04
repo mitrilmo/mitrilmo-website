@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GRUESSE } from '../src/data/advent.js';
+import { GRUESSE, HERKUNFT } from '../src/data/advent.js';
 import { REIHENFOLGE, adventStand, testDatum } from '../src/lib/advent.js';
 
 const tag = (m, d) => new Date(2026, m - 1, d, 12);
@@ -45,6 +45,14 @@ test('Advent: Grüße mit festem Tag sind markiert (Hinweis an anderen Tagen)', 
   assert.deepEqual(markiert, [5, 6, 12, 20, 21, 23, 24]);
   assert.ok(GRUESSE[11].du.startsWith('Halbzeit'), 'Halbzeit ist bei 24 Türchen am 12.');
   assert.ok(GRUESSE.every((g) => g.datum === undefined || g.datum === true));
+});
+
+test('Advent: Herkunftszeile nennt mitrilmo, aber ohne Adresse (keine Link-Vorschau im Messenger)', () => {
+  assert.ok(HERKUNFT.includes('mitrilmo'));
+  assert.ok(!/\.com|www|https?:|\//i.test(HERKUNFT), `Adresse in der Herkunftszeile: ${HERKUNFT}`);
+  assert.ok(!/\p{Extended_Pictographic}/u.test(HERKUNFT), 'kein Emoji in der Herkunftszeile');
+  const komponente = readFileSync(new URL('../src/components/Adventskalender.astro', import.meta.url), 'utf8');
+  assert.match(komponente, /data-herkunft-an checked/, 'Häkchen ist vorausgewählt');
 });
 
 test('Advent: Raster enthält jedes Türchen genau einmal', () => {
