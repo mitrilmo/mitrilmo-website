@@ -1,0 +1,139 @@
+---
+// Adventskalender „Sende einen Weihnachtsgruß“ (Startseite, unter dem Hero). Hinter jedem Türchen ein Gruß zum Kopieren oder Teilen,
+// in Du- und Ihr-Form. Der Browser entscheidet nach dem Datum des Besuchers (src/lib/advent.js), testbar mit ?advent=12-04.
+// Ohne JavaScript und außerhalb vom 1.12. bis 6.1. bleibt der Abschnitt ausgeblendet. Nichts wird gespeichert, keine Anfrage nach außen.
+// Grüße: src/data/advent.js, Ablauf: src/scripts/advent.js, Tests: tests/advent.test.mjs.
+import { REIHENFOLGE } from '../lib/advent.js';
+---
+<section data-advent hidden class="max-w-5xl mx-auto px-4 pt-12" aria-labelledby="advent-titel">
+  <p class="text-xs font-semibold uppercase tracking-widest text-accent">Adventskalender</p>
+  <h2 id="advent-titel" class="mt-1 text-2xl font-extrabold text-stone-50">Sende einen Weihnachtsgruß</h2>
+  <p class="mt-1 text-sm text-stone-400">Jeden Tag geht ein Türchen auf. Dahinter steckt ein Gruß zum Weiterschicken an Freunde und Familie.</p>
+
+  <div class="mt-5 grid gap-6 md:grid-cols-5 md:items-start">
+    <ul class="advent-raster md:col-span-3" aria-label="24 Türchen">
+      {REIHENFOLGE.map((n) => (
+        <li>
+          <button type="button" class="tuer zu" data-tuer={n}>
+            <span class="innen" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class={n === 24 ? 'h-8 w-8' : 'h-6 w-6'} fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" /></svg>
+              <span class="nr-ecke">{n}</span>
+            </span>
+            <span class={`klappe ${n === 24 ? 'gross' : ''}`} aria-hidden="true"><span>{n}</span></span>
+            <span class="heute-schild" aria-hidden="true">Heute!</span>
+            <span class="sr-only" data-label>Türchen {n}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="md:col-span-2" data-zettel-bereich>
+      <div class="zettel wartet" data-zettel>
+        <p class="zettel-kopf" data-kopf></p>
+        <div data-gruss-bereich hidden>
+          <div class="schalter" role="group" aria-label="Gruß an wen?">
+            <button type="button" data-form="du" aria-pressed="true">An eine Person</button>
+            <button type="button" data-form="ihr" aria-pressed="false">An mehrere</button>
+          </div>
+          <p class="gruss" data-gruss></p>
+          <p class="herkunft" data-herkunft></p>
+          <p class="tag-hinweis" data-tag-hinweis hidden></p>
+          <label class="haken">
+            <input type="checkbox" data-herkunft-an checked />
+            Hinweis auf mitrilmo anhängen
+          </label>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button type="button" class="knopf" data-kopieren>Kopieren</button>
+            <button type="button" class="knopf knopf-hell" data-teilen hidden>Teilen</button>
+            <span class="text-sm font-semibold text-forest-700" data-status role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="zettel-text" data-hinweis></p>
+      </div>
+      <p class="sr-only" data-ansage aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/advent.js';
+</script>
+
+<style>
+  .advent-raster {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; padding: 0.9rem; border-radius: 1.1rem;
+    background: var(--color-slate-700); border: 1px solid rgb(255 255 255 / 0.06); list-style: none; margin: 0;
+  }
+  @media (min-width: 600px) { .advent-raster { grid-template-columns: repeat(6, 1fr); } }
+  .tuer {
+    position: relative; display: block; width: 100%; aspect-ratio: 1; perspective: 500px; border-radius: 0.65rem;
+    background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit;
+  }
+  .tuer:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .innen {
+    position: absolute; inset: 0; border-radius: 0.65rem; background: var(--color-slate-950);
+    box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.6); display: flex; align-items: center; justify-content: center; color: #e8c766;
+  }
+  .klappe {
+    position: absolute; inset: 0; border-radius: 0.65rem; background: var(--color-slate-600); border: 1px solid rgb(255 255 255 / 0.08);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.35rem; color: var(--color-stone-200);
+    transform-origin: left center; transition: transform 0.7s; backface-visibility: hidden;
+  }
+  .klappe.gross { font-size: 1.7rem; }
+  /* Beim Laden stehen die alten Türchen sofort offen, aufklappen sieht man nur beim Klick */
+  .advent-raster:not(.bereit) .klappe { transition: none; }
+  .tuer.zu .klappe::after {
+    content: ""; position: absolute; right: 7px; top: 50%; width: 4px; height: 12px; border-radius: 2px;
+    background: rgb(255 255 255 / 0.18); transform: translateY(-50%);
+  }
+  .tuer.offen .klappe { transform: rotateY(-62deg); }
+  .nr-ecke { position: absolute; left: 0; right: 6px; bottom: 3px; text-align: right; font-size: 11px; font-weight: 700; color: var(--color-stone-400); }
+  .tuer.gewaehlt .innen { box-shadow: inset 0 0 0 2px #e8c766, inset 0 2px 8px rgb(0 0 0 / 0.6); }
+  .heute-schild { display: none; }
+  /* Heute-Rahmen als Schatten, damit der Fokusrahmen (outline) daneben sichtbar bleibt */
+  .tuer.heute { box-shadow: 0 0 0 3px var(--color-slate-700), 0 0 0 5px var(--color-forest-400); }
+  .tuer.heute:focus-visible { outline-offset: 7px; }
+  .tuer.heute .heute-schild {
+    display: block; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); font-size: 11px; font-weight: 800;
+    background: var(--color-forest-400); color: #10200f; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .tuer.heute.offen .heute-schild { display: none; }
+  .tuer.heute.zu .klappe { background: #3b5a3a; color: #fff; box-shadow: 0 0 18px rgb(123 191 106 / 0.55); animation: wackel 2.4s ease-in-out infinite; }
+  .tuer.heute .innen { background: #12301c; }
+  @keyframes wackel { 0%, 70%, 100% { transform: rotateY(0); } 78% { transform: rotateY(-14deg); } 86% { transform: rotateY(0); } 92% { transform: rotateY(-7deg); } }
+  .tuer.spaeter .klappe { cursor: default; }
+
+  .zettel { scroll-margin: 1.5rem 0 6rem; border-radius: 1.1rem; padding: 1.4rem 1.4rem 1.1rem; position: relative; background: #f1ead9; color: #2a2118; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+  .zettel::before {
+    content: ""; position: absolute; top: -9px; left: 50%; width: 60px; height: 18px; transform: translateX(-50%) rotate(-3deg);
+    background: rgb(123 191 106 / 0.65); border-radius: 3px;
+  }
+  .zettel.wartet { background: transparent; color: var(--color-stone-200); box-shadow: none; border: 2px dashed rgb(123 191 106 / 0.45); }
+  .zettel.wartet::before { display: none; }
+  .zettel-kopf { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-forest-700); }
+  .zettel.wartet .zettel-kopf { color: var(--color-forest-400); }
+  .zettel-text { margin-top: 0.5rem; font-size: 1.05rem; }
+  .zettel-text:empty { display: none; }
+  .herkunft { margin-top: 0.6rem; font-size: 0.95rem; color: #5a4c3c; }
+  .herkunft:empty { display: none; }
+  .haken { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: #5a4c3c; cursor: pointer; }
+  .haken input { width: 1rem; height: 1rem; accent-color: var(--color-forest-800); cursor: pointer; }
+  .haken input:focus-visible { outline: 2px solid var(--color-forest-700); outline-offset: 2px; }
+  .tag-hinweis { margin-top: 0.5rem; font-size: 0.85rem; color: #5a4c3c; }
+  .gruss { margin-top: 0.75rem; font-size: 1.2rem; line-height: 1.4; font-style: italic; }
+  .schalter { margin-top: 0.75rem; display: inline-flex; border-radius: 999px; background: rgb(42 33 24 / 0.08); padding: 3px; }
+  .schalter button { border: 0; background: none; padding: 0.3rem 0.8rem; border-radius: 999px; font: inherit; font-size: 0.85rem; font-weight: 600; color: #5a4c3c; cursor: pointer; }
+  .schalter button[aria-pressed="true"] { background: #2a2118; color: #f1ead9; }
+  .knopf { border: 0; border-radius: 999px; padding: 0.5rem 1.1rem; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: var(--color-forest-800); color: #fff; }
+  .knopf:hover { background: var(--color-forest-700); }
+  .knopf-hell { background: none; color: #2a2118; box-shadow: inset 0 0 0 2px #2a2118; }
+  .knopf-hell:hover { background: rgb(42 33 24 / 0.08); }
+  .schalter button:focus-visible, .knopf:focus-visible { outline: 2px solid var(--color-forest-700); outline-offset: 2px; }
+
+  /* Kontrast nachgerechnet (Review 04.12.2026, alles AA): Zettel-Text #2a2118 auf #f1ead9 etwa 14:1, forest-700 darauf 4,8:1,
+     #5a4c3c 5,9:1, Kopieren weiß auf forest-800 8,1:1, Schild #10200f auf #7bbf6a 7,7:1, Heute-Klappe weiß auf #3b5a3a 7,8:1. */
+  @media (prefers-reduced-motion: reduce) {
+    .klappe { transition: none; }
+    .tuer.heute.zu .klappe { animation: none; }
+  }
+</style>
