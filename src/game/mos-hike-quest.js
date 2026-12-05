@@ -3903,11 +3903,6 @@ SFX.muffel=function(t){tone(t,150,110,.22,'sawtooth',.08);tone(t+.25,140,95,.28,
 SFX.zisch=function(t){var s=AC.createBufferSource(),f=AC.createBiquadFilter(),gn=AC.createGain();s.buffer=nbuf;f.type='bandpass';f.Q.value=1.4;
  f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(2600,t+.55);gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.13,t+.5);gn.gain.exponentialRampToValueAtTime(.0001,t+.66);
  s.connect(f);f.connect(gn);gn.connect(master);s.start(t);s.stop(t+.7);tone(t+.04,1900,1100,.55,'sine',.035)};
-/* ho ho ho vom Schlitten: tief, weich gefiltert, leise */
-SFX.hohoho=function(t){[0,.3,.6].forEach(function(d,i){var o=AC.createOscillator(),f=AC.createBiquadFilter(),gn=AC.createGain(),f0=i===2?118:132;o.type='sawtooth';
- o.frequency.setValueAtTime(f0,t+d);o.frequency.exponentialRampToValueAtTime(f0*.82,t+d+.24);f.type='lowpass';f.frequency.value=520;f.Q.value=3;
- gn.gain.setValueAtTime(.0001,t+d);gn.gain.exponentialRampToValueAtTime(i===2?.075:.06,t+d+.04);gn.gain.exponentialRampToValueAtTime(.0001,t+d+(i===2?.34:.24));
- o.connect(f);f.connect(gn);gn.connect(master);o.start(t+d);o.stop(t+d+.4)});hush(t,.9,.012,600,'lowpass')};
 function adventZeit(d){var m=d.getMonth(),t=d.getDate();return m===11||(m===0&&t<=6)}
 var ADV=adventZeit(new Date())||/[?&]advent(=|&|$)/.test(location.search);
 function xStart(){introStart();start(6);cur='Advent';g.pend=null;g.tr=.5;g.xt=1}
@@ -4175,7 +4170,7 @@ function drawAdvent(ts){
  var my=118-50*t,mg=x.createRadialGradient(500,my,6,500,my,80);mg.addColorStop(0,'rgba(250,244,214,'+(.25+.25*t)+')');mg.addColorStop(1,'rgba(250,244,214,0)');x.fillStyle=mg;x.beginPath();x.arc(500,my,80,0,6.3);x.fill();
  ellc(500,my,24,24,mix('#fbf0d0','#f6efd2',t));x.fillStyle='rgba(196,186,150,.45)';x.beginPath();x.arc(491,my-7,5,0,6.3);x.arc(508,my+8,6.5,0,6.3);x.arc(507,my-11,3,0,6.3);x.fill();
  /* Schlitten: alle 26 Sekunden einmal quer über den Himmel, vor dem Mond */
- var pc=tt%26,pn=Math.floor(tt/26);if(pc<9){var u=pc/9;xSleigh(-170+u*(W+340),my+18-54*Math.sin(u*Math.PI)+Math.sin(tt*2.2)*3,tt);if(g.xbell!==pn&&g.mode==='play'){g.xbell=pn;sfx('bimmel')}if(pc>3.4&&g.xho!==pn&&g.mode==='play'){g.xho=pn;sfx('hohoho')}}
+ var pc=tt%26,pn=Math.floor(tt/26);if(pc<9){var u=pc/9;xSleigh(-170+u*(W+340),my+18-54*Math.sin(u*Math.PI)+Math.sin(tt*2.2)*3,tt);if(g.xbell!==pn&&g.mode==='play'){g.xbell=pn;sfx('bimmel')}}
  cloud(md(160-o*.02,W+220)-110,50,1.1,.35*(1-t*.6));cloud(md(470-o*.03,W+220)-110,86,.8,.3*(1-t*.6));
  hills(o*.04,196,16,2,0,8,5,1.3,mix('#cfd7ea','#454c7c',t),'rgba(255,255,255,.5)');
  var kq=md(560-o*.05,1500)-120;if(kq>-40&&kq<W+40){var kc=mix('#8a90b0','#262a4c',t);x.fillStyle=kc;x.fillRect(kq-26,176,40,22);poly([kq-30,176,kq-6,160,kq+18,176],kc);x.fillRect(kq+12,150,12,48);poly([kq+10,150,kq+18,124,kq+26,150],kc);x.fillStyle='rgba(255,214,130,'+(.4+.5*t)+')';x.fillRect(kq+16,160,3,5);x.fillRect(kq-18,184,3,5);x.fillRect(kq-6,184,3,5)}
