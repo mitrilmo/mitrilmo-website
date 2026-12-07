@@ -4,9 +4,13 @@ import sharp from 'sharp';
 import { extname } from 'node:path';
 import { exifHasGps } from './exif.mjs';
 
-export async function importImage(srcPath, destPath, { max = 2400, quality = 85 } = {}) {
+// minWidth: Schmales Hochformat (z. B. 9:16) darf länger als max werden, damit die Breite nicht unter minWidth fällt.
+export async function importImage(srcPath, destPath, { max = 2400, quality = 85, minWidth = 0 } = {}) {
   const before = await sharp(srcPath).metadata();
-  let pipe = sharp(srcPath).rotate().resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true });
+  const turned = before.orientation >= 5; // EXIF 5 bis 8: Breite und Höhe sind nach dem Drehen vertauscht
+  const [w, h] = turned ? [before.height, before.width] : [before.width, before.height];
+  const edge = h > w ? Math.max(max, Math.ceil((minWidth * h) / w)) : max;
+  let pipe = sharp(srcPath).rotate().resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true });
   const ext = extname(destPath).toLowerCase();
   if (ext === '.jpg' || ext === '.jpeg') pipe = pipe.jpeg({ quality, mozjpeg: true });
   else if (ext === '.png') pipe = pipe.png({ compressionLevel: 9 });

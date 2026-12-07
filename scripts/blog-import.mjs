@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
 import { importImage } from './lib/image.mjs';
 import { readZip, parseBeitrag, validate, buildEntry, slugify } from './lib/blog-import.mjs';
-import { parseFrontmatter } from './lib/checks.mjs';
+import { parseFrontmatter, IMAGE_BUDGET } from './lib/checks.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
@@ -43,7 +43,7 @@ if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`Slug "${slug}" ist ungültig`)
 const imgRoot = join(root, 'src', 'assets', 'images', 'news');
 const imgDir = join(imgRoot, slug);
 if (relative(imgRoot, imgDir).startsWith('..') || relative(imgRoot, imgDir).split(sep).length !== 1) fail('Bildordner liegt außerhalb von news/');
-// Quellbilder liegen als AVIF im Repo (Qualität 50, 1200 px): gleiche Bildqualität nach dem Bauen, rund 45 % kleiner als JPG.
+// Quellbilder liegen als AVIF im Repo (Qualität 50, 1200 px, schmales Hochformat mindestens 800 px breit): gleiche Bildqualität nach dem Bauen, rund 45 % kleiner als JPG.
 const target = (file) => `${file === 'bilder/cover.webp' ? 'cover' : file.match(/(\d{2})\.webp$/)[1]}.avif`;
 const entry = buildEntry(parsed, (file) => `../../assets/images/news/${slug}/${target(file)}`);
 
@@ -73,7 +73,7 @@ mkdirSync(imgDir, { recursive: true });
 let gps = 0, kept = 0;
 for (const [name, data] of files) {
   if (name === 'beitrag.md') continue;
-  const r = await importImage(Buffer.from(data), join(imgDir, target(name)), { max: 1200, quality: 50 }); // Fotos erscheinen höchstens 640 px breit, das reicht auch für Retina
+  const r = await importImage(Buffer.from(data), join(imgDir, target(name)), { max: 1200, quality: 50, minWidth: IMAGE_BUDGET.minWidth }); // Fotos erscheinen höchstens 640 px breit, das reicht auch für Retina
   if (r.hadGps) gps += 1;
   if (r.keptExif) kept += 1;
 }
