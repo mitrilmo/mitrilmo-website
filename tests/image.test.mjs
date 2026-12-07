@@ -47,6 +47,22 @@ test('Import: kleine Bilder werden nicht vergrößert, Hochformat bleibt Hochfor
   assert.equal(r2.width, 1600);
 });
 
+test('Import: 9:16 wird nicht schmaler als minWidth, 3:4 und Querformat bleiben wie bisher', async () => {
+  const opts = { max: 1200, minWidth: 800 };
+  const size = async (name, w, h) => {
+    const r = await importImage(await make(name, w, h), join(dir, 'out-' + name), opts);
+    return [r.width, r.height];
+  };
+  assert.deepEqual(await size('neun-sechzehn.jpg', 1125, 2000), [800, 1423]);
+  assert.deepEqual(await size('drei-vier.jpg', 1500, 2000), [900, 1200]);
+  assert.deepEqual(await size('quer.jpg', 2000, 1125), [1200, 675]);
+  assert.deepEqual(await size('zu-klein.jpg', 675, 1200), [675, 1200]);
+  // Hochkant aufgenommen, aber quer gespeichert (EXIF-Drehung)
+  const gedreht = join(dir, 'gedreht.jpg');
+  await sharp({ create: { width: 2000, height: 1125, channels: 3, background: '#468' } }).withMetadata({ orientation: 6 }).jpeg().toFile(gedreht);
+  assert.equal((await importImage(gedreht, join(dir, 'out-gedreht.jpg'), opts)).width, 800);
+});
+
 test('Import: nicht unterstützte Dateiendung wird abgelehnt', async () => {
   const src = await make('x.jpg', 200, 200);
   await assert.rejects(() => importImage(src, join(dir, 'x.gif')), /nicht unterstützt/);
