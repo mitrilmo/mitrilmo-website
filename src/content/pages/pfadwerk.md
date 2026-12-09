@@ -3,7 +3,7 @@ title: Pfadwerk
 description: Pfadwerk ist eine Android-App zum Dokumentieren von Wanderungen, Spaziergängen und Radtouren. Touren, Logbuch, GPS, Wetter, Fotos, Statistik und Berichte – die Daten bleiben standardmäßig auf dem Gerät.
 badge: 📱 App-Projekt
 subtitle: Draußen sein. Aufschreiben. Nicht vergessen.
-status: "Stand: November 2026"
+status: "Stand: Dezember 2026"
 ---
 *Eine App. Ein Projekt. Eine kleine Liebesgeschichte mit der Natur. · Björn alias Mo, Vater von mitrilmo · 2026*
 
@@ -23,13 +23,13 @@ Pfadwerk ist kein Fitness-Tracker. Es interessiert sich nicht dafür, wie viele 
 
 - Touren dokumentieren — Wanderungen, Spaziergänge und Radtouren
 - Touren vorab planen, mit Packliste und Strecke, und am Tourtag mit einem Tipp starten
-- Aus den Tourfotos ein kurzes Hochformat-Video erstellen (Premium)
+- Aus den Tourfotos ein kurzes Hochformat-Video erstellen
 - GPS-Spur aufzeichnen, ohne dass der Akku sofort kapituliert
 - Unterwegs Logbuch-Einträge schreiben, Fotos schießen, Koordinaten speichern
 - Wetter festhalten — weil man das in drei Jahren vergessen hat
 - Ausrüstung und Gelände notieren
 - Berichte generieren — kurz, lang, für Social Media oder als Blog-Artikel
-- Touren exportieren: GPX, TXT sowie HTML und PDF (Premium)
+- Touren exportieren: GPX, TXT sowie HTML und PDF
 - Eigene Statistik mit Jahreszielen
 - Touren und Fotos sichern — auf Wunsch monatsweise
 
@@ -47,7 +47,7 @@ Pfadwerk ist ein Ein-Personen-Projekt, entstanden in Zusammenarbeit mit einer KI
 
 Die App wurde in mehreren Entwicklungs-Blöcken aufgebaut und anschließend in mehreren Feldtests auf echten Wanderungen erprobt. Die dabei gefundenen Fehler wurden akribisch protokolliert und behoben — was erklärt, warum die App in Version 4.9.53 angekommen ist, bevor sie am 22.07.2026 im Store erschien.
 
-Seitdem geht es weiter: Eigene Touren, Rückmeldungen und neue Ideen führen zu Korrekturen und neuen Funktionen. Aktuell ist die App bei Version 4.13.3.
+Seitdem geht es weiter: Eigene Touren, Rückmeldungen und neue Ideen führen zu Korrekturen und neuen Funktionen. Aktuell ist die App bei Version 4.14.0.
 
 ### Die Entwicklungs-Blöcke
 
@@ -55,7 +55,7 @@ Die App entstand in klar strukturierten Phasen:
 
 - **Block A:** Grundgerüst — Touren anlegen, Logbuch, Datenspeicherung
 - **Block B:** Erweiterte Funktionen — GPS, Wetter, Fotos, Berichte, Exporte
-- **Block C:** Premium-Features und Code-System
+- **Block C:** Zusatzfunktionen, bis Version 4.13.3 hinter einem Freischalt-Code, seit 4.14.0 für alle offen
 - **Block D:** Play Store Compliance und Veröffentlichungsvorbereitung
 - **Block E+:** Feldtest-Fixes — das, was man erst merkt, wenn man wirklich draußen ist
 
@@ -84,7 +84,7 @@ Das Ergebnis: Eine App, die sich nativ anfühlt, schnell ist und keinen Server b
 - **Plattform:** Android (nativ)
 - **Datenspeicherung:** Lokal, KI optional online
 - **GPS:** Hintergrund-Tracking
-- **Version:** v4.13.3
+- **Version:** v4.14.0
 
 ## 4. Die Funktionen im Detail
 
@@ -132,7 +132,7 @@ Wie ist man hingekommen? Auto, Bus, Bahn, oder zu Fuß gestartet? Pfadwerk dokum
 
 ### 4.7 Fotos
 
-Fotos lassen sich direkt aus der App heraus schießen oder aus der Galerie importieren. Beim Teilen setzt Pfadwerk sein Logo dezent unten rechts ins Foto — ohne Freischalt-Code immer, mit Code lässt es sich abschalten. Die Datensicherung sichert die Fotos dagegen ohne Logo, so wie sie in der App gespeichert sind.
+Fotos lassen sich direkt aus der App heraus schießen oder aus der Galerie importieren. Beim Teilen setzt Pfadwerk sein Logo dezent unten rechts ins Foto. In den Einstellungen lässt es sich abschalten (bis Version 4.13.3 ging das nur mit Freischalt-Code). Die Datensicherung sichert die Fotos dagegen ohne Logo, so wie sie in der App gespeichert sind.
 
 Über „Mit Notiz teilen“ lässt sich eine kurze Notiz (bis 40 Zeichen) in einem weißen Rahmen unter dem Foto hinzufügen — praktisch, wenn man ein Bild direkt mit Freunden oder der Community teilt. Das Logo bleibt dabei auf dem Foto (sofern das Wasserzeichen nicht abgeschaltet ist), die Notiz wird nicht gespeichert.
 
@@ -167,13 +167,13 @@ Pfadwerk erstellt aus den erfassten Daten automatisch Berichte in drei Varianten
 
 ### 5.2 Exporte
 
-- **HTML-Export (Premium):** Vollständiger Blog-Beitrag als HTML-Datei — mit Fotos, GPS-Daten und formatiertem Text
+- **HTML-Export:** Vollständiger Blog-Beitrag als HTML-Datei — mit Fotos, GPS-Daten und formatiertem Text
 - **GPX-Export:** GPS-Spur im Standardformat für Navi- und Routenplanungs-Apps
 - **TXT-Export:** Alle Daten als einfache Textdatei
-- **PDF-Export (Premium):** Fertig formatierter Bericht zum Ausdrucken oder Weitergeben — mit den Fotos neben dem Text in zwei Spalten
-- **Sharepic (Premium):** Bild mit Routen-Silhouette, Start- und Zielort und den wichtigsten Zahlen einer Tour, in 4:5 oder im Hochformat 9:16
-- **Clip (Premium):** Hochformat-Video aus den Fotos einer abgeschlossenen Tour, siehe unten
-- **Für Website (Premium):** eine Tour mit Daten, Strecke und Titelbild als ZIP-Datei
+- **PDF-Export:** Fertig formatierter Bericht zum Ausdrucken oder Weitergeben — mit den Fotos neben dem Text in zwei Spalten
+- **Sharepic:** Bild mit Routen-Silhouette, Start- und Zielort und den wichtigsten Zahlen einer Tour, in 4:5 oder im Hochformat 9:16
+- **Clip:** Hochformat-Video aus den Fotos einer abgeschlossenen Tour, siehe unten
+- **Für Website:** eine Tour mit Daten, Strecke und Titelbild als ZIP-Datei
 
 ![Dialog „Tour exportieren & teilen“](../../assets/images/pfadwerk/Abb12.jpg)
 *Abb. 13: Tour exportieren und teilen.*
@@ -186,20 +186,13 @@ Aus den Fotos einer abgeschlossenen Tour entsteht auf dem Gerät ein Video im Ho
 
 Verlassen sollte man sich auf die eigene Datensicherung von Pfadwerk. Sie wird von Hand angestoßen. Android kann je nach Geräteeinstellung zusätzlich sichern, aber nur bis 25 MB je App in der Cloud, und das reicht bei vielen Fotos nicht.
 
-In den Einstellungen lassen sich alle Touren und Logbucheinträge als Datei sichern. Die Fotos werden getrennt gesichert, auf Wunsch monatsweise, damit die Dateien handlich bleiben. Sie enthalten kein Logo und sind so, wie sie in der App gespeichert sind — für alle Nutzer, auch ohne Premium.
+In den Einstellungen lassen sich alle Touren und Logbucheinträge als Datei sichern. Die Fotos werden getrennt gesichert, auf Wunsch monatsweise, damit die Dateien handlich bleiben. Sie enthalten kein Logo und sind so, wie sie in der App gespeichert sind — für alle Nutzer.
 
 Beim Zurückspielen ergänzt Pfadwerk vorhandene Touren, statt sie zu überschreiben oder doppelt anzulegen; die Fotos werden danach aus der Fotosicherung wiederhergestellt. Ab Version 4.13 gehören geplante Touren mit zur Sicherung, Einstellungen und Vorlagen nicht.
 
-## 6. Premium-Funktionen
+## 6. Alles kostenlos, alles offen
 
-Pfadwerk ist kostenlos, und die Premium-Funktionen sind für alle offen: Der Freischalt-Code steht hier und wechselt jeden Monat. Kein Abo, kein Kauf im Store, keine Anmeldung, keine automatischen Verlängerungen — den Code einfach in der App eingeben.
-
-<div data-premium-code>Zum Anzeigen des Codes wird JavaScript benötigt.</div>
-
-Eingeben in der App unter **Einstellungen → Premium → Freischalt-Code**. Der Code gilt für den laufenden Monat (mit ein paar Tagen Kulanz), danach sperrt die App die Premium-Funktionen wieder — dann den neuen Code eingeben, der am Monatsersten hier steht. Groß- und Kleinschreibung sowie Bindestriche sind egal.
-
-![Premium Einstellungen](../../assets/images/pfadwerk/Abb13.jpg)
-*Abb. 14: Premium Features in den Einstellungen.*
+Pfadwerk ist kostenlos, und seit Version 4.14.0 gibt es keine Premium-Funktionen und keinen Freischalt-Code mehr: Alle Funktionen stehen von Anfang an offen. Kein Abo, kein Kauf im Store, keine Anmeldung. Nur beim KI-Bericht kann Google Kosten berechnen, dazu mehr unten.
 
 - KI-Wanderbericht mit Gemini (ab 18, eigener API-Key mit Abrechnungskonto bei Google, braucht Internet)
 - HTML-Blogbeitrag und PDF-Export
@@ -211,11 +204,15 @@ Eingeben in der App unter **Einstellungen → Premium → Freischalt-Code**. Der
 - Export „Für Website“ als ZIP-Datei
 - Wasserzeichen beim Teilen von Fotos abschaltbar
 
-Ohne Code nutzbar sind unter anderem Statistik-Dashboard, Jahresziele, Datensicherung und „Mit Notiz teilen“.
+### Ältere Versionen bis 4.13.3
+
+Bis Version 4.13.3 waren diese Funktionen mit einem monatlichen Freischalt-Code offen. Wer noch eine ältere Version nutzt, kann ihn hier ablesen und unter Einstellungen → Premium → Code eingeben → Einlösen eintragen. Besser ist es, die App im Play Store zu aktualisieren: Ab 4.14.0 braucht es keinen Code mehr.
+
+<div data-premium-code>Zum Anzeigen des Codes wird JavaScript benötigt.</div>
 
 ### KI-Reisebericht
 
-Die bemerkenswerteste Premium-Funktion: Pfadwerk kann aus den erfassten Daten mit Hilfe von Gemini einen vollständigen, lesbaren Wanderbericht generieren. Kein Copy-Paste, kein Nachbearbeiten — einfach tippen und lesen. Ab Version 4.13.3 ist jeder so erzeugte Text als KI-erstellt gekennzeichnet, auch beim Kopieren und Exportieren. Dafür braucht es einen eigenen API-Schlüssel aus Google AI Studio und eine Internetverbindung. Laut Googles Bedingungen ist für Nutzer im Europäischen Wirtschaftsraum, in der Schweiz und in Großbritannien ein Google-Cloud-Projekt mit aktivem Abrechnungskonto erforderlich. Dabei können Kosten entstehen. Mehr dazu in den Fragen unten. Die Tourdaten und Logbuchtexte gehen dabei — ohne Fotos — an Google, mehr dazu in der [Datenschutzerklärung](index.html#datenschutz).
+Die bemerkenswerteste Funktion: Pfadwerk kann aus den erfassten Daten mit Hilfe von Gemini einen vollständigen, lesbaren Wanderbericht generieren. Kein Copy-Paste, kein Nachbearbeiten — einfach tippen und lesen. Ab Version 4.13.3 ist jeder so erzeugte Text als KI-erstellt gekennzeichnet, auch beim Kopieren und Exportieren. Ab Version 4.14.0 bestätigst du vor dem ersten KI-Bericht, dass du mindestens 18 Jahre alt bist, denn das verlangt Google. Dafür braucht es einen eigenen API-Schlüssel aus Google AI Studio und eine Internetverbindung. Laut Googles Bedingungen ist für Nutzer im Europäischen Wirtschaftsraum, in der Schweiz und in Großbritannien ein Google-Cloud-Projekt mit aktivem Abrechnungskonto erforderlich. Dabei können Kosten entstehen. Mehr dazu in den Fragen unten. Die Tourdaten und Logbuchtexte gehen dabei — ohne Fotos — an Google, mehr dazu in der [Datenschutzerklärung](index.html#datenschutz).
 
 Der KI-Bericht landet direkt im HTML-Export und kann sofort auf einer Website veröffentlicht werden.
 
@@ -223,6 +220,8 @@ Der KI-Bericht landet direkt im HTML-Export und kann sofort auf einer Website ve
 *Abb. 15: Ein von Gemini erstellter Reisebericht.*
 
 ### Fragen zum KI-Bericht
+
+<!-- Die App (ab 4.14.0) verlinkt auf diesen Abschnitt: Adresse /pfadwerk.html und Überschrift „Fragen zum KI-Bericht“ nicht ändern. -->
 
 **Kostet der KI-Bericht etwas?**
 Pfadwerk verlangt dafür nichts. Den API-Schlüssel vergibt Google. Laut Googles Bedingungen ist für Nutzer im Europäischen Wirtschaftsraum, in der Schweiz und in Großbritannien ein Google-Cloud-Projekt mit aktivem Abrechnungskonto erforderlich. Dabei können Kosten entstehen.
@@ -267,7 +266,7 @@ Parallel dazu reifen bereits weitere Ideen in der "Werk"-Familie. Vielleicht wir
 
 **Aktueller Stand**
 
-- **Version:** v4.13.3 — laufend weiterentwickelt, mehrfach feldgetestet
+- **Version:** v4.14.0 — laufend weiterentwickelt, mehrfach feldgetestet
 - **Status:** Seit 22.07.2026 im Google Play Store
 - **Entstanden:** Als Ein-Personen-Projekt mit KI-Unterstützung
 - **Plattform:** Android (kein iOS)
