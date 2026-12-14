@@ -1,0 +1,30 @@
+---
+// Startseite: der neueste freigegebene Comic. Vor der ersten Folge ist der Abschnitt ausgeblendet.
+import { getCollection } from 'astro:content';
+import ContentImage from './ContentImage.astro';
+import ComicSkript from './ComicSkript.astro';
+import { comicStand } from '../lib/comics.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tag = (d) => d.toISOString().slice(0, 10);
+const comics = await getCollection('comics');
+const stand = comicStand(comics.map((c) => tag(c.data.date)), tag(new Date()));
+---
+<section data-comic-bereich hidden={!stand.aktuell} class="max-w-5xl mx-auto px-4 pb-12" aria-labelledby="comic-titel">
+  <h2 id="comic-titel" class="text-2xl font-extrabold text-stone-50">Comic am Wegesrand</h2>
+  <p class="mt-1 text-sm text-stone-400">Alle zwei Wochen eine neue Folge mit Mo. Mit KI erstellt.</p>
+  <div data-comic-nur-aktuell>
+    {comics.map((c) => (
+      <div data-comic={tag(c.data.date)} hidden={tag(c.data.date) !== stand.aktuell} class="mt-5 max-w-sm">
+        <a href={`${base}/comics/${c.id}.html`} class="group block">
+          <span class="block rounded-xl overflow-hidden bg-white border border-white/5 group-hover:border-accent/50">
+            <ContentImage avifOnly image={c.data.image} alt={`Comic „${c.data.title}“ in vier Bildern`} sizes="(min-width: 640px) 384px, 100vw" widths={[480, 800]} class="w-full h-auto" />
+          </span>
+          <span class="mt-2 block font-bold text-stone-50 group-hover:text-accent">{c.data.title}</span>
+        </a>
+      </div>
+    ))}
+  </div>
+  <p class="mt-4"><a href={`${base}/comics.html`} class="text-accent hover:underline">Alle Comics →</a></p>
+</section>
+<ComicSkript />

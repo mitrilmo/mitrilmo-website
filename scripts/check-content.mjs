@@ -7,7 +7,7 @@ import { checkEntries, parseFrontmatter, gpxLengthKm } from './lib/checks.mjs';
 import { exifHasGps } from './lib/exif.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const collections = ['tours', 'videos', 'stories', 'events', 'projects', 'news', 'pages'];
+const collections = ['tours', 'videos', 'stories', 'events', 'projects', 'news', 'pages', 'comics'];
 const data = {};
 const readErrors = [];
 

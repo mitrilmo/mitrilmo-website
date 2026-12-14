@@ -1,0 +1,26 @@
+---
+// Blendet Comics nach dem Datum des Besuchers ein und aus. Nach den Elementen einbinden.
+// Testdatum in der Adresse: ?comic=2027-01-08. Ohne JavaScript bleibt der Stand vom Tag des Seitenbaus.
+//   data-comic="JJJJ-MM-TT"  einzelner Comic (sichtbar ab diesem Tag)
+//   data-comic-nur-aktuell   an einem Elternteil: nur der neueste freigegebene Comic ist sichtbar
+//   data-comic-bereich       Abschnitt, der ohne freigegebenen Comic verschwindet
+//   data-comic-leer          Hinweis, der nur ohne freigegebenen Comic erscheint
+import { comicStand } from '../lib/comics.js';
+
+const skript = `(function () {
+  ${comicStand.toString()}
+  var q = new URLSearchParams(location.search).get('comic');
+  var d = new Date();
+  var zwei = function (n) { return (n < 10 ? '0' : '') + n; };
+  var heute = /^\\d{4}-\\d{2}-\\d{2}$/.test(q || '') ? q : d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate());
+  var alle = Array.prototype.slice.call(document.querySelectorAll('[data-comic]'));
+  var stand = comicStand(alle.map(function (el) { return el.getAttribute('data-comic'); }), heute);
+  alle.forEach(function (el) {
+    var tag = el.getAttribute('data-comic');
+    el.hidden = el.closest('[data-comic-nur-aktuell]') ? tag !== stand.aktuell : stand.frei.indexOf(tag) < 0;
+  });
+  document.querySelectorAll('[data-comic-bereich]').forEach(function (el) { el.hidden = !stand.aktuell; });
+  document.querySelectorAll('[data-comic-leer]').forEach(function (el) { el.hidden = !!stand.aktuell; });
+})();`;
+---
+<script is:inline set:html={skript}></script>

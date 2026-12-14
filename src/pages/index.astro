@@ -7,6 +7,7 @@ import HeroPartikel from '../components/HeroPartikel.astro';
 import WegweiserTier from '../components/WegweiserTier.astro';
 import ContentImage from '../components/ContentImage.astro';
 import Adventskalender from '../components/Adventskalender.astro';
+import ComicAmWegesrand from '../components/ComicAmWegesrand.astro';
 import anchorsFn from '../lib/anchors.js?raw';
 import { nav } from '../data/nav.js';
 import { published } from '../lib/news.js';
@@ -144,6 +145,8 @@ const signs = [
       </p>
     )}
   </section>
+
+  <ComicAmWegesrand />
 
   <section class="bg-slate-900/40 border-y border-white/5" aria-labelledby="wochenende">
     <div class="max-w-5xl mx-auto px-4 py-12">
