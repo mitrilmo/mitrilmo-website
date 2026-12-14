@@ -11,6 +11,7 @@ export const nav = [
   { label: 'Geschichten', href: 'geschichten.html', live: true, tab: true },
   { label: 'Termine', href: 'termine.html', live: true, tab: true, header: false },
   { label: 'Neuigkeiten', href: 'neuigkeiten.html', live: true, tab: true, header: false },
+  { label: 'Comics', href: 'comics.html', live: true, header: false },
   { label: 'Weltreise', href: 'weltreise.html', live: true, header: false },
   { label: 'Projekte', href: 'projekte.html', live: true },
   { label: 'Pfadwerk', href: 'pfadwerk.html', live: true, header: false },

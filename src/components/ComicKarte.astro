@@ -1,0 +1,49 @@
+---
+// Eine Folge: Bild (Tipp öffnet es groß), Teilen-Knopf und der Text zum Comic.
+// Teilen: am Handy das Teilen-Menü, sonst (oder wenn es nicht geht) wird der Link kopiert. Keine Anfrage nach außen.
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import ContentImage from './ContentImage.astro';
+
+const { comic, priority = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pfad = `${base}/comics/${comic.id}.html`;
+const gross = (await getImage({ src: comic.data.image, width: 1080, format: 'webp', quality: 75 })).src;
+const { Content } = await render(comic);
+---
+<a href={gross} class="mt-3 block rounded-xl overflow-hidden bg-white">
+  <ContentImage avifOnly image={comic.data.image} alt={`Comic „${comic.data.title}“ in vier Bildern, der Text steht darunter`} sizes="(min-width: 640px) 544px, 100vw" widths={[480, 800, 1080]} priority={priority} class="w-full h-auto" />
+  <span class="sr-only">Comic groß öffnen</span>
+</a>
+<div class="mt-3 flex flex-wrap items-center gap-3">
+  <button type="button" hidden aria-label={`Teilen: ${comic.data.title}`} data-teilen-pfad={pfad} data-teilen-titel={`${comic.data.title}, ein Comic von mitrilmo`} class="rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-slate-700 cursor-pointer">Teilen</button>
+  <span role="status" class="text-sm text-stone-300"></span>
+</div>
+<details class="mt-3 text-sm text-stone-300">
+  <summary class="cursor-pointer font-semibold text-accent">Text zum Comic</summary>
+  <div class="mt-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1"><Content /></div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-teilen-pfad]').forEach((knopf) => {
+    const status = knopf.parentElement!.querySelector('[role="status"]')!;
+    knopf.hidden = false; // ohne JavaScript bleibt der Knopf unsichtbar
+    knopf.addEventListener('click', async () => {
+      const url = new URL(knopf.dataset.teilenPfad!, location.origin).href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: knopf.dataset.teilenTitel, url });
+          return;
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') return; // Menü ohne Auswahl geschlossen
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Link kopiert';
+      } catch {
+        status.textContent = url; // Kopieren gesperrt: Adresse zum Abschreiben zeigen
+      }
+    });
+  });
+</script>

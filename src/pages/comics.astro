@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ComicKarte from '../components/ComicKarte.astro';
+import ComicSkript from '../components/ComicSkript.astro';
+import { comicStand } from '../lib/comics.js';
+import { dateDe } from '../lib/date.js';
+
+const tag = (d) => d.toISOString().slice(0, 10);
+const comics = (await getCollection('comics')).sort((a, b) => b.data.date - a.data.date);
+const stand = comicStand(comics.map((c) => tag(c.data.date)), tag(new Date()));
+const erster = comics.at(-1);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Comics, mitrilmo" description="Mo unterwegs im Bergischen Land: kleine Comics über Wander-Apps, Wetterfrösche und ein Eichhörnchen, das alles sieht.">
+  <PageHero width="max-w-xl">
+    <h1 class="text-3xl font-black text-stone-50">Comics</h1>
+    <p class="mt-2 text-stone-200">Mo unterwegs, das Eichhörnchen sieht alles. Alle zwei Wochen freitags kommt eine neue Folge.</p>
+  </PageHero>
+
+  <section class="max-w-xl mx-auto px-4 py-10">
+    {erster && <p data-comic-leer hidden={Boolean(stand.aktuell)} class="text-stone-300">Die erste Folge erscheint am {dateDe(erster.data.date)}.</p>}
+    <ul class="space-y-12">
+      {comics.map((c) => (
+        <li id={c.id} data-comic={tag(c.data.date)} hidden={!stand.frei.includes(tag(c.data.date))} class="scroll-mt-4">
+          <h2 class="text-xl font-extrabold text-stone-50"><a href={`${base}/comics/${c.id}.html`} class="hover:text-accent">{c.data.title}</a></h2>
+          <p class="mt-1 text-xs text-stone-400"><time datetime={tag(c.data.date)}>{dateDe(c.data.date)}</time></p>
+          <ComicKarte comic={c} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 text-xs text-stone-400">Die Comics sind mit KI erstellt. Zum Vergrößern auf das Bild tippen.</p>
+  </section>
+  <ComicSkript />
+</Base>

@@ -7,6 +7,7 @@ import { videoSchema } from '../src/schemas/video.js';
 import { storySchema } from '../src/schemas/story.js';
 import { eventSchema } from '../src/schemas/event.js';
 import { projectSchema } from '../src/schemas/project.js';
+import { comicSchema } from '../src/schemas/comic.js';
 
 // reference() und image() gibt es nur im Astro-Build, hier genügt ein String
 // (dass ein Bild lokal existiert und keine Fremd-URL ist, prüft Astro über image() sowie scripts/check-content.mjs)
@@ -128,4 +129,12 @@ test('Event: Link zum Veranstalter ist freiwillig (Kanal und Region)', () => {
   ok(eventSchema, kanal);
   ok(eventSchema, { ...kanal, scope: 'region' });
   ok(eventSchema, { ...kanal, scope: 'region', url: 'https://example.org/termin', time: '10:15 Uhr', price: 'Eintritt frei' });
+});
+
+test('Comic: Titel, Datum und Bild sind Pflicht', () => {
+  const comic = comicSchema({ image: imageStub });
+  const c = { title: 'Weitsicht', date: '2027-03-05', image: '../../assets/images/comics/weitsicht.jpg' };
+  ok(comic, c);
+  bad(comic, { ...c, image: undefined });
+  bad(comic, { ...c, date: 'bald' });
 });

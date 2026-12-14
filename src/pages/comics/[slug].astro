@@ -1,0 +1,38 @@
+---
+// Eigene Seite je Folge, damit ein geteilter Link die Vorschau dieses Comics zeigt (Titel und erstes Bild, ohne Pointe).
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ComicKarte from '../../components/ComicKarte.astro';
+import ComicSkript from '../../components/ComicSkript.astro';
+import { comicStand } from '../../lib/comics.js';
+import { dateDe } from '../../lib/date.js';
+
+export async function getStaticPaths() {
+  return (await getCollection('comics')).map((comic) => ({ params: { slug: comic.id }, props: { comic } }));
+}
+
+const { comic } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tag = (d) => d.toISOString().slice(0, 10);
+const ab = tag(comic.data.date);
+const frei = comicStand([ab], tag(new Date())).aktuell === ab;
+const vorschau = (await getImage({ src: comic.data.image, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 })).src;
+---
+<Base title={`${comic.data.title}, Comic von mitrilmo`} description={`Ein Comic von mitrilmo: ${comic.data.title}. Mo unterwegs, das Eichhörnchen sieht alles.`} ogImage={vorschau} ogType="article">
+  <PageHero width="max-w-xl" scenery={false}>
+    <h1 class="text-3xl font-black text-stone-50">{comic.data.title}</h1>
+    <p class="mt-2 text-stone-200">Ein Comic mit Mo, <time datetime={ab}>{dateDe(comic.data.date)}</time></p>
+  </PageHero>
+
+  <section class="max-w-xl mx-auto px-4 py-8">
+    <p data-comic-leer hidden={frei} class="text-stone-300">Diese Folge erscheint am {dateDe(comic.data.date)}.</p>
+    <div data-comic={ab} hidden={!frei}>
+      <ComicKarte comic={comic} priority />
+    </div>
+    <p class="mt-8"><a href={`${base}/comics.html`} class="text-accent hover:underline">Alle Comics →</a></p>
+    <p class="mt-4 text-xs text-stone-400">Die Comics sind mit KI erstellt.</p>
+  </section>
+  <ComicSkript />
+</Base>

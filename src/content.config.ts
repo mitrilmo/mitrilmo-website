@@ -6,6 +6,7 @@ import { storySchema } from './schemas/story.js';
 import { eventSchema } from './schemas/event.js';
 import { projectSchema } from './schemas/project.js';
 import { newsSchema } from './schemas/news.js';
+import { comicSchema } from './schemas/comic.js';
 import { pageSchema } from './schemas/page.js';
 import { wissenSchema } from './schemas/wissen.js';
 
@@ -49,4 +50,10 @@ const wissen = defineCollection({
   schema: wissenSchema,
 });
 
-export const collections = { tours, videos, stories, events, projects, news, pages, wissen };
+// Comics mit Mo, Seite /comics.html und Block auf der Startseite
+const comics = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/comics' }),
+  schema: ({ image }) => comicSchema({ image }),
+});
+
+export const collections = { comics, tours, videos, stories, events, projects, news, pages, wissen };
