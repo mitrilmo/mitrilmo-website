@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     # Baumodus über die Repo-Variable STAGING (Settings → Secrets and variables → Actions → Variables).
     # Nicht gesetzt = Staging (Test-URL, noindex). Im Live-Repo auf false stellen = Live-Build (www.mitrilmo.com).
-    # Gilt für alle Schritte, auch für die Astro-Aktion unten, die selbst noch einmal baut.
+    # Gilt für alle Schritte, auch für den Build.
     env:
       STAGING: ${{ vars.STAGING }}
     steps:
@@ -31,6 +31,15 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      # Bild-Cache: nur die umgerechneten Bilder, nicht data-store.json (kann nach Schemaänderungen veraltet sein).
+      # Die Dateinamen enthalten Hashes von Quellbild und Zuschnitt, geänderte Bilder werden also neu gerechnet.
+      # Neue Versionen (package-lock, astro.config) fangen leer an. Nach npm ci, weil das node_modules löscht.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro/assets
+          key: astro-bilder-${{ runner.os }}-${{ vars.STAGING }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-${{ hashFiles('src/**') }}
+          restore-keys: |
+            astro-bilder-${{ runner.os }}-${{ vars.STAGING }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-
       - run: npm test
       - run: npm run check:content
       - run: npm run build
@@ -44,10 +53,11 @@ jobs:
           mb=$((kb / 1024))
           echo "Repository: ${mb} MB"
           if [ "$mb" -gt 300 ]; then echo "::warning::Repository ist ${mb} MB groß (Warnschwelle 300 MB). Historie bereinigen prüfen (Umsetzungsplan AP4.7)."; fi
-      - uses: withastro/action@v6
+      # Veröffentlicht wird genau das geprüfte dist/, ohne zweiten Build.
+      - uses: actions/upload-pages-artifact@v5
         with:
-          node-version: 24
-          cache: "false" # v6 cacht node_modules/.astro; aus, damit der Build wie bisher frisch läuft
+          path: dist/
+          include-hidden-files: true
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
