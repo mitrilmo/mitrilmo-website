@@ -46,8 +46,8 @@ const facts = [
   d.distanceKm !== undefined && ['Länge', kmDe(d.distanceKm)],
   ['Dauer', d.duration],
   ['Schwierigkeit', difficultyLabel[d.difficulty]],
-  gpx?.ascent != null && ['Aufstieg', `${gpx.ascent} m`],
-  gpx?.descent != null && ['Abstieg', `${gpx.descent} m`],
+  (d.ascentM ?? gpx?.ascent) != null && ['Aufstieg', `${d.ascentM ?? gpx.ascent} m`],
+  (d.descentM ?? gpx?.descent) != null && ['Abstieg', `${d.descentM ?? gpx.descent} m`],
 ].filter(Boolean);
 
 const yesNo = [['Familienfreundlich', d.familyFriendly], ['Hunde erlaubt', d.dogFriendly], ['Barrierearm', d.accessible]]

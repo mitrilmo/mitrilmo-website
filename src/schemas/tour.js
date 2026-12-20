@@ -33,6 +33,8 @@ export const tourSchema = ({ reference, image }) =>
       endPoint: z.string().optional(),
       description: z.string().min(20, 'Beschreibung zu kurz'),
       distanceKm: z.number().positive().optional(),
+      ascentM: z.number().int().min(0).max(5000).optional(), // fester Wert, überschreibt die Berechnung aus der GPX (wenn deren Höhenwerte rauschen)
+      descentM: z.number().int().min(0).max(5000).optional(),
       duration: z.string().min(3), // Freitext wie "4–5 Std." (Bestand ist uneinheitlich)
       difficulty: z.enum(['sehr-leicht', 'leicht', 'mittel', 'schwer']),
       image: image(),
