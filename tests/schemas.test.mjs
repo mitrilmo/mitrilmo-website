@@ -51,6 +51,12 @@ test('Tour: gültiger Minimalfall, Standardwerte greifen', () => {
   assert.deepEqual(t.refreshments, []);
 });
 
+test('Tour: fester Auf- und Abstieg in Metern ist optional und nie negativ', () => {
+  ok(tour, { ...okTour, ascentM: 187, descentM: 187 });
+  bad(tour, { ...okTour, ascentM: -1 });
+  bad(tour, { ...okTour, descentM: 12.5 });
+});
+
 test('Tour: Einschätzung mit Noten von 1 bis 5, Highlight und Hinweis, auch nur der Text', () => {
   ok(tour, { ...okTour, rating: { scenery: 5, refreshments: 1, highlight: 'Blick auf die Staumauer.', note: 'Parkgebühr nicht vergessen.' } });
   ok(tour, { ...okTour, rating: { highlight: 'Nur ein Satz, keine Note.' } });
