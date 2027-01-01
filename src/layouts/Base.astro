@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import seasonFn from '../lib/season.js?raw';
 import { fontFaceCss } from '../lib/fonts.js';
+import neujahrFn from '../lib/neujahr.js?raw';
 import { nav } from '../data/nav.js';
 import MobileBar from '../components/MobileBar.astro';
 
@@ -17,6 +18,12 @@ const staging = base !== '';
 const path = Astro.url.pathname.replace(/\/$/, '') || '';
 const canonical = new URL(path.endsWith('.html') || path === base ? path || '/' : path + '.html', Astro.site).href;
 const ogImageUrl = new URL(ogImage ?? `${base}/images/channel-logo.jpg`, Astro.site).href;
+
+// Neujahrsgruß bis 7.1.2027 (src/lib/neujahr.js), danach bleibt er von selbst aus. Ohne JavaScript unsichtbar.
+const neujahrScript = neujahrFn.replace('export ', '') + `
+(function () {
+  if (neujahrAktiv(new Date())) document.getElementById('neujahr').hidden = false;
+})();`;
 
 // Jahreszeit aus dem Datum, per ?season=herbst testbar. Ohne JavaScript bleibt der Standard (herbst).
 const seasonScript = seasonFn + `
@@ -66,11 +73,16 @@ const seasonScript = seasonFn + `
     </div>
   </header>
 
+  <aside id="neujahr" hidden aria-label="Neujahrsgruß" class="border-b border-accent/40 bg-slate-950/70">
+    <p class="max-w-5xl mx-auto px-4 py-3 text-center text-sm text-stone-100"><strong class="text-stone-50">🎉 Frohes neues Jahr 2027!</strong> Schön, dass du da bist. Ich wünsche dir Gesundheit, Glück und viele gute Wege. Björn</p>
+  </aside>
+  <script is:inline set:html={neujahrScript}></script>
+
   <main id="inhalt" tabindex="-1" class="flex-1 focus:outline-none"><slot /></main>
 
   <footer class="border-t border-white/5 bg-slate-950/50">
     <div class="max-w-5xl mx-auto px-4 pt-8 pb-24 md:pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-      <p>© 2026 mitrilmo · Bergisches Land, NRW</p>
+      <p>© 2027 mitrilmo · Bergisches Land, NRW</p>
       <p>
         <a href={`${base}/#impressum`} class="hover:text-accent transition-colors">Impressum</a><span class="mx-2" aria-hidden="true">·</span><a href={`${base}/#datenschutz`} class="hover:text-accent transition-colors">Datenschutz</a><span class="mx-2" aria-hidden="true">·</span><a href={`${base}/rss.html`} class="hover:text-accent transition-colors" title="Neuigkeiten und Geschichten per RSS-Feed lesen">RSS</a>
       </p>
