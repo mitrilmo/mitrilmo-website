@@ -10,6 +10,7 @@ const projects = (await getCollection('projects')).filter((p) => !p.data.draft);
 const statusLabel = { live: 'Live', laufend: 'Läuft', abgeschlossen: 'Abgeschlossen' };
 const kindLabel = { app: 'App', spiel: 'Spiel', challenge: 'Challenge', marsch: 'Märsche' };
 const isExternal = (h) => h.startsWith('https://');
+const zahl = (n) => n.toLocaleString('de-DE');
 ---
 <Base title="Projekte, mitrilmo" description="Apps, Spiele, Challenges und Vorhaben neben dem Kanal: Pfadwerk, das Spiel Mo’s Hike Quest, die Wander-Challenge und die Mammut- und Megamärsche.">
   <PageHero width="max-w-4xl">
@@ -28,8 +29,8 @@ const isExternal = (h) => h.startsWith('https://');
             <p class="mt-2 text-sm text-stone-300">{p.data.description}</p>
             {p.data.progress && (
               <div class="mt-4">
-                <p class="text-sm text-stone-200"><strong class="text-stone-50">{p.data.progress.current} von {p.data.progress.goal} {p.data.progress.unit}</strong></p>
-                <progress class="mt-1 w-full h-2 accent-[var(--season-accent)]" max={p.data.progress.goal} value={Math.min(p.data.progress.current, p.data.progress.goal)} aria-label={`Stand ${p.data.progress.current} von ${p.data.progress.goal} ${p.data.progress.unit}`}></progress>
+                <p class="text-sm text-stone-200"><strong class="text-stone-50">{zahl(p.data.progress.current)} von {zahl(p.data.progress.goal)} {p.data.progress.unit}</strong></p>
+                <progress class="mt-1 w-full h-2 accent-[var(--season-accent)]" max={p.data.progress.goal} value={Math.min(p.data.progress.current, p.data.progress.goal)} aria-label={`Stand ${zahl(p.data.progress.current)} von ${zahl(p.data.progress.goal)} ${p.data.progress.unit}`}></progress>
                 <p class="mt-1 text-xs text-stone-400">Stand {dateDe(p.data.progress.updatedAt)}. {p.data.progress.source}</p>
               </div>
             )}
